@@ -1,4 +1,3 @@
-
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ThemeProvider } from 'next-themes';
@@ -6,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
+import AppDownloadSection from '@/components/sections/AppDownloadSection';
 import Navbar from '@/components/layout/Navbar';
 import StickyBottomBar from '@/components/layout/StickyBottomBar';
 import HeroSection from '@/components/sections/HeroSection';
@@ -66,34 +66,40 @@ export default function App() {
       enableSystem
       disableTransitionOnChange={false}
     >
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 0.45,
-          ease: 'easeOut',
-        }}
-        className="min-h-screen bg-white pb-16 font-sans text-ink antialiased dark:bg-[#0b0c0e] dark:text-white md:pb-0"
-      >
-        <Navbar />
+      <div className="min-h-screen bg-white font-sans text-ink antialiased dark:bg-[#0b0c0e] dark:text-white">
+        {/* Navbar berada di lapisan teratas di luar animasi opacity wrapper */}
+        <div className="relative z-[999]">
+          <Navbar />
+        </div>
 
-        <main ref={mainRef}>
-          {/* Hero tidak ikut stacking */}
-          <HeroSection />
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.45,
+            ease: 'easeOut',
+          }}
+          className="relative z-10 pb-16 md:pb-0"
+        >
+          <main ref={mainRef} className="pt-16 sm:pt-[68px]">
+            {/* Hero tidak ikut stacking */}
+            <HeroSection />
 
-          {/* Stacked sections */}
-          <KeunggulanSection />
-          <FasilitasSection />
-          <KatalogSection />
-          <LokasiSection />
+            {/* Stacked sections */}
+            <KeunggulanSection />
+            <FasilitasSection />
+            <KatalogSection />
+            <AppDownloadSection />
+            <LokasiSection />
 
-          {/* Section normal */}
-          <FAQSection />
-        </main>
+            {/* Section normal */}
+            <FAQSection />
+          </main>
 
-        <Footer />
-        <StickyBottomBar />
-      </motion.div>
+          <Footer />
+          <StickyBottomBar />
+        </motion.div>
+      </div>
     </ThemeProvider>
   );
 }
