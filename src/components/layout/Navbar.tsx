@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: '#keunggulan', label: 'Keunggulan' },
   { href: '#fasilitas', label: 'Fasilitas' },
   { href: '#katalog', label: 'Katalog' },
+  { href: '#aplikasi', label: 'Apps' },
   { href: '#lokasi', label: 'Lokasi' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -115,7 +116,7 @@ export default function Navbar() {
           radial-gradient(ellipse at 90% 0%, rgba(147,197,253,0.10), transparent 55%)
         `,
       }}
-      className="sticky top-0 z-50 border-b border-black/5 backdrop-blur-xl dark:border-white/10"
+      className="fixed top-0 right-0 left-0 z-50 w-full border-b border-black/5 backdrop-blur-xl dark:border-white/10"
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <a

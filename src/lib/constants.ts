@@ -53,3 +53,14 @@ export const FAQ_ITEMS = [
       'Kamar siap huni bisa langsung ditempati setelah DP diterima dan admin mengonfirmasi jadwal serah terima kunci sesuai kesepakatan.',
   },
 ];
+
+// === Section Download Aplikasi (Kos-Ku Manager) ===
+// Isi dua URL di bawah setelah APK/versi web siap.
+// Kalau masih kosong (''), tombolnya otomatis tampil "Segera Hadir".
+export const APK_DOWNLOAD_URL = ''; // TODO: URL file .apk (mis. Supabase Storage bucket publik)
+export const APP_WEB_URL = '';      // TODO: URL web aplikasi POS (bisa diisi nanti)
+
+export const APP_NAME_LONG = 'Kos-Ku Manager';
+export const APP_VERSION = 'v1.0.0';
+export const APP_FILE_SIZE = '± 12 MB';
+export const APP_MIN_ANDROID = 'Android 8.0 ke atas';
